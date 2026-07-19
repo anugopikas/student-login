@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portal Login</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #4f46e5, #0f766e);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: white;
+      color: #333;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      width: 100%;
+      max-width: 360px;
+    }
+    h2 { margin-top: 0; }
+    input, button { width: 100%; padding: 10px; margin-top: 10px; border-radius: 8px; border: 1px solid #ccc; }
+    button { background: #4f46e5; color: white; cursor: pointer; }
+    .msg { margin-bottom: 10px; padding: 10px; border-radius: 8px; }
+    .msg.success { background: #dcfce7; color: #166534; }
+    .msg.danger { background: #fee2e2; color: #991b1b; }
+    .msg.info { background: #e0f2fe; color: #075985; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Login</h2>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="msg {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    <form method="POST" action="{{ url_for('login') }}">
+      <input type="text" name="identifier" placeholder="Name or Email" required>
+      <input type="password" name="password" placeholder="Password" required>
+      <button type="submit">Login</button>
+    </form>
+    <p style="margin-top: 12px; text-align: center;">
+      New user? <a href="{{ url_for('register_page') }}">Register here</a>
+    </p>
+    <p style="margin-top: 6px; text-align: center;">
+      Dashboard URL: <a href="{{ url_for('dashboard') }}">/dashboard</a>
+    </p>
+  </div>
+</body>
+</html>

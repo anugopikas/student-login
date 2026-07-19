@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #2563eb, #0f766e);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: white;
+      color: #333;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      width: 100%;
+      max-width: 420px;
+    }
+    h2 { margin-top: 0; }
+    input, button { width: 100%; padding: 10px; margin-top: 10px; border-radius: 8px; border: 1px solid #ccc; }
+    button { background: #2563eb; color: white; cursor: pointer; }
+    .msg { margin-bottom: 10px; padding: 10px; border-radius: 8px; }
+    .msg.success { background: #dcfce7; color: #166534; }
+    .msg.danger { background: #fee2e2; color: #991b1b; }
+    .msg.info { background: #e0f2fe; color: #075985; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Create Account</h2>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="msg {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+    <form method="POST" action="{{ url_for('register_page') }}">
+      <input type="text" name="name" placeholder="Full Name" required>
+      <input type="email" name="email" placeholder="Email" required>
+      <input type="password" name="password" placeholder="Password" required>
+      <input type="text" name="department" placeholder="Department" required>
+      <button type="submit">Register</button>
+    </form>
+    <p style="margin-top: 12px; text-align: center;">
+      Already have an account? <a href="{{ url_for('login_page') }}">Login</a>
+    </p>
+  </div>
+</body>
+</html>
